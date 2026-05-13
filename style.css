@@ -164,6 +164,33 @@ button.active {
 }
 
 /* Info Card */
+.info-card {
+    position: relative;
+}
+
+.close-mobile {
+    display: none;
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: none;
+    color: #000;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    z-index: 10;
+}
+
+@media (max-width: 1024px) {
+    .close-mobile { display: flex; }
+}
+
 .info-card h4 {
     margin-bottom: 10px;
     color: var(--primary);
@@ -299,7 +326,21 @@ input[type=range]::-webkit-slider-thumb {
     }
 }
 
-/* Specific Mobile Fixes (Portrait) */
+/* Tablet Support */
+@media (min-width: 601px) and (max-width: 1024px) {
+    .sidebar.left {
+        display: block;
+        left: 10px;
+        width: 200px;
+        padding: 15px;
+    }
+    .bottom-controls {
+        width: 80%;
+        min-width: 400px;
+    }
+}
+
+/* Portrait Mobile Fixes */
 @media (max-width: 600px) {
     .top-bar {
         flex-direction: column;
@@ -307,28 +348,22 @@ input[type=range]::-webkit-slider-thumb {
         padding: 10px;
         gap: 10px;
     }
-
     .view-controls {
         width: 100%;
         justify-content: center;
     }
-
     .theme-toggle {
         position: absolute;
         right: 10px;
         top: 10px;
     }
-
     .theme-toggle button {
         padding: 4px 8px;
         font-size: 0.7rem;
     }
-
-    /* Floating Info for Mobile */
     .sidebar.right.mobile-visible {
         display: block;
         position: fixed;
-        top: unset;
         bottom: 150px;
         left: 10px;
         right: 10px;
@@ -337,6 +372,33 @@ input[type=range]::-webkit-slider-thumb {
         background: var(--bg-glass);
         z-index: 100;
         animation: slideUp 0.3s ease;
+    }
+}
+
+/* Landscape Mobile Fixes */
+@media (max-width: 930px) and (orientation: landscape) {
+    .top-bar {
+        top: 5px;
+        height: 45px;
+        padding: 0 10px;
+    }
+    .logo { display: none; }
+    .view-controls { gap: 5px; }
+    .bottom-controls {
+        bottom: 5px;
+        flex-direction: row;
+        width: 90%;
+        padding: 5px 15px;
+        gap: 10px;
+    }
+    .sidebar.right.mobile-visible {
+        bottom: 60px;
+        right: 10px;
+        left: unset;
+        width: 300px;
+        display: block;
+        position: fixed;
+        z-index: 100;
     }
 }
 
