@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Architects | Interactive 3D Floor Plan</title>
+    <meta name="description" content="Explore luxury architectural designs with our interactive 3D floor plan viewer. Section cuts, floor toggles, and real-time visualization.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.7.1/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+    <div id="loader">
+        <div class="spinner"></div>
+        <p>Architecting your vision...</p>
+    </div>
+
+    <header class="top-bar">
+        <div class="logo">ELITE<span>ARCH</span></div>
+        <nav class="view-controls">
+            <button id="view-front" class="active">Front</button>
+            <button id="view-back">Back</button>
+            <button id="view-left">Left</button>
+            <button id="view-right">Right</button>
+            <button id="view-34">3/4 View</button>
+            <button id="view-top">Bird Eye</button>
+            <button id="view-section">Section</button>
+            <button id="btn-fullscreen">⛶</button>
+        </nav>
+        <div class="theme-toggle">
+            <button id="btn-day-night">Day Mode</button>
+        </div>
+    </header>
+
+    <aside class="sidebar left">
+        <h3>Building Components</h3>
+        <ul id="room-list">
+            <li data-room="ground-floor" class="active">Ground Floor</li>
+            <li data-room="first-floor">First Floor</li>
+            <li data-room="carport">Carport & Entrance</li>
+            <li data-room="garden">Landscape & Garden</li>
+        </ul>
+    </aside>
+
+    <aside class="sidebar right">
+        <h3>Property Details</h3>
+        <div id="info-panel">
+            <div class="info-card">
+                <h4>Modern Villa v1.0</h4>
+                <p>Total Area: 3,200 sq.ft</p>
+                <p>Bedrooms: 4 | Baths: 3</p>
+                <div class="specs">
+                    <span>Premium Concrete</span>
+                    <span>Reflective Glass</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main id="scene-container"></main>
+
+    <footer class="bottom-controls">
+        <div class="control-group">
+            <label for="section-slider">Section Cut Depth</label>
+            <input type="range" id="section-slider" min="-10" max="10" step="0.1" value="10">
+        </div>
+        <div class="floor-toggle">
+            <button id="toggle-ground" class="active">Ground</button>
+            <button id="toggle-first" class="active">First</button>
+            <button id="toggle-full">Full Building</button>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
